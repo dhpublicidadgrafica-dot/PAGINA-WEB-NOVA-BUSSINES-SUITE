@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nova-night: #07112b;
+  --color-nova-dark: #0a1d43;
+  --color-nova-blue: #186fff;
+  --color-nova-cyan: #1cd3ff;
+  --color-nova-purple: #8f50ff;
+  --color-nova-white: #f5f8ff;
+  --color-nova-ice: #f1f5fd;
+  --color-nova-muted: #b1c4e5;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  body {
+    background-color: #07112b;
+    color: #f5f8ff;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle architectural grid patterns for dark & light blocks */
+.bg-grid-pattern {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(28, 211, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 211, 255, 0.05) 1px, transparent 1px);
+}
+
+.bg-grid-light {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(24, 111, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 111, 255, 0.045) 1px, transparent 1px);
+}
+
+/* Controlled corporate ambient glows */
+.glow-blue {
+  background: radial-gradient(circle at 50% 50%, rgba(24, 111, 255, 0.22) 0%, rgba(7, 17, 43, 0) 70%);
+}
+
+.glow-cyan {
+  background: radial-gradient(circle at 50% 50%, rgba(28, 211, 255, 0.16) 0%, rgba(7, 17, 43, 0) 70%);
+}
+
+.glow-purple {
+  background: radial-gradient(circle at 50% 50%, rgba(143, 80, 255, 0.16) 0%, rgba(7, 17, 43, 0) 70%);
+}
+
+/* Tabular figures for data */
+.tabular-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
